@@ -1,4 +1,4 @@
-public import ITU
+public import ITU_R_BT
 /// ITU-R BT.709: parameter values for the HDTV standards for production and international
 /// programme exchange.
 extension ITU.R.BT {
