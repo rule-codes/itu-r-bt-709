@@ -1,6 +1,5 @@
 extension ITU.R.BT.`709` {
-    /// Digital Y′, Cb and Cr code values.
-    public struct Code: Sendable, Hashable {
+    @frozen public struct Code: Sendable, Hashable {
         public let luma: UInt16
         public let blue: UInt16
         public let red: UInt16
