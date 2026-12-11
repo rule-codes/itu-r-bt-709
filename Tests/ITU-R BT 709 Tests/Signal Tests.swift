@@ -24,4 +24,28 @@ import Testing
         #expect(ITU.R.BT.`709`.Signal(red: 1, green: 1, blue: 1).quantised(range: .full) == ITU.R.BT.`709`.Code(luma: 255, blue: 128, red: 128))
         #expect(ITU.R.BT.`709`.Signal(red: 0, green: 0, blue: 0).quantised(range: .full).luma == 0)
     }
+
+    @Test func `Signal applies no transfer function, so grey R′G′B′ of 0.5 has luma 0.5`() {
+        #expect(abs(ITU.R.BT.`709`.Signal(red: 0.5, green: 0.5, blue: 0.5).luma - 0.5) < 1e-12)
+    }
+
+    @Test func `luma weighs red by kr, blue by kb and green by the rest, and Cb and Cr span -0.5 to 0.5`() {
+        let kr = ITU.R.BT.`709`.kr
+        let kb = ITU.R.BT.`709`.kb
+        #expect(abs(ITU.R.BT.`709`.Signal(red: 1, green: 0, blue: 0).luma - kr) < 1e-12)
+        #expect(abs(ITU.R.BT.`709`.Signal(red: 0, green: 0, blue: 1).luma - kb) < 1e-12)
+        #expect(abs(ITU.R.BT.`709`.Signal(red: 0, green: 1, blue: 0).luma - (1 - kr - kb)) < 1e-12)
+        #expect(abs(ITU.R.BT.`709`.Signal(red: 0, green: 0, blue: 1).blue - 0.5) < 1e-12)
+        #expect(abs(ITU.R.BT.`709`.Signal(red: 1, green: 1, blue: 0).blue + 0.5) < 1e-12)
+        #expect(abs(ITU.R.BT.`709`.Signal(red: 1, green: 0, blue: 0).red - 0.5) < 1e-12)
+        #expect(abs(ITU.R.BT.`709`.Signal(red: 0, green: 1, blue: 1).red + 0.5) < 1e-12)
+    }
+
+    @Test func `eight-bit narrow range spans 16 to 235 for luma and 16 to 240 for chroma, with 128 as zero chroma`() {
+        #expect(Self.code(1, 1, 0).blue == 16)
+        #expect(Self.code(0, 1, 1).red == 16)
+        #expect(Self.code(0, 0, 1).blue == 240)
+        #expect(Self.code(1, 0, 0).red == 240)
+        #expect(Self.code(0.5, 0.5, 0.5) == ITU.R.BT.`709`.Code(luma: 126, blue: 128, red: 128))
+    }
 }
