@@ -6,7 +6,7 @@ Class: standard.
 
 ## Products
 
-- `ITU-R BT 709` (library)
+- `ITU R BT 709` (library)
 
 ## Platforms
 

@@ -12,20 +12,20 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "ITU-R BT 709", targets: ["ITU-R BT 709"])
+        .library(name: "ITU R BT 709", targets: ["ITU R BT 709"])
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/itu-r-bt", branch: "main")
     ],
     targets: [
         .target(
-            name: "ITU-R BT 709",
-            dependencies: [.product(name: "ITU-R BT", package: "itu-r-bt")]
+            name: "ITU R BT 709",
+            dependencies: [.product(name: "ITU R BT", package: "itu-r-bt")]
         ),
         .testTarget(
-            name: "ITU-R BT 709 Tests",
+            name: "ITU R BT 709 Tests",
             dependencies: [
-                .target(name: "ITU-R BT 709")
+                .target(name: "ITU R BT 709")
             ]
         ),
     ],
