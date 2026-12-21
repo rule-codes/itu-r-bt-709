@@ -4,6 +4,13 @@ Use this package when you need the HDTV colour parameters of ITU-R BT.709: the p
 
 Class: standard.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/itu-r-bt-709", branch: "main")`
+- `.product(name: "ITU R BT 709", package: "itu-r-bt-709")`
+
 ## Products
 
 - `ITU R BT 709` (library)
