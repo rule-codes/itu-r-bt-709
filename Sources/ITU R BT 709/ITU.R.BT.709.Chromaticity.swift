@@ -1,5 +1,5 @@
 extension ITU.R.BT.`709` {
-    @frozen public struct Chromaticity: Sendable, Hashable {
+    @frozen public struct Chromaticity: Hashable {
         public let x: Double
         public let y: Double
 

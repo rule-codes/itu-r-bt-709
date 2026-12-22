@@ -1,5 +1,5 @@
 extension ITU.R.BT.`709` {
-    @frozen public struct Signal: Sendable, Hashable {
+    @frozen public struct Signal: Hashable {
         public let luma: Double
         public let blue: Double
         public let red: Double
