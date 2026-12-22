@@ -48,4 +48,19 @@ import Testing
         #expect(Self.code(1, 0, 0).red == 240)
         #expect(Self.code(0.5, 0.5, 0.5) == ITU.R.BT.`709`.Code(luma: 126, blue: 128, red: 128))
     }
+
+    @Test func `kr and kb are the luminance shares of the primaries at the reference white`() {
+        typealias Chromaticity = ITU.R.BT.`709`.Chromaticity
+        func tristimulus(_ c: Chromaticity) -> [Double] { [c.x / c.y, 1, (1 - c.x - c.y) / c.y] }
+        func determinant(_ a: [Double], _ b: [Double], _ c: [Double]) -> Double {
+            a[0] * (b[1] * c[2] - b[2] * c[1]) - b[0] * (a[1] * c[2] - a[2] * c[1]) + c[0] * (a[1] * b[2] - a[2] * b[1])
+        }
+        let red = tristimulus(.red)
+        let green = tristimulus(.green)
+        let blue = tristimulus(.blue)
+        let white = tristimulus(.white)
+        let whole = determinant(red, green, blue)
+        #expect(abs(determinant(white, green, blue) / whole - ITU.R.BT.`709`.kr) < 5e-5)
+        #expect(abs(determinant(red, green, white) / whole - ITU.R.BT.`709`.kb) < 5e-5)
+    }
 }
