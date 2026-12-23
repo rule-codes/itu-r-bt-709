@@ -1,9 +1,15 @@
 import ITU_R_BT_709
 import Testing
 
-@Suite struct `Signal Tests` {
+@Suite struct `ITU.R.BT.709 Tests` {
     static func code(_ r: Double, _ g: Double, _ b: Double, depth: ITU.R.BT.`709`.Depth = .eight) -> ITU.R.BT.`709`.Code {
         ITU.R.BT.`709`.Signal(red: r, green: g, blue: b).quantised(depth: depth)
+    }
+
+    @Test func `luma is 0.2126 red, 0.7152 green and 0.0722 blue`() {
+        #expect(ITU.R.BT.`709`.weights == ITU.R.BT.Weights(red: 2126, green: 7152, blue: 722))
+        #expect(ITU.R.BT.`709`.kr == 0.2126)
+        #expect(ITU.R.BT.`709`.kb == 0.0722)
     }
 
     @Test func `white, black and the primaries take the code values of BT.709's luma and colour difference equations`() {
