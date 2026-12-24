@@ -29,7 +29,3 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `ITU.R.BT.709` (enum)
 - `ITU.R.BT.709.Chromaticity` (struct)
-- `ITU.R.BT.709.Code` (struct)
-- `ITU.R.BT.709.Depth` (enum)
-- `ITU.R.BT.709.Range` (enum)
-- `ITU.R.BT.709.Signal` (struct)
