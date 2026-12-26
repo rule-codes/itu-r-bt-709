@@ -1,7 +1,7 @@
 public import ITU_R_BT
 
 extension ITU.R.BT {
-    @frozen public enum `709`: ITU.R.BT.System {}
+    public enum `709`: ITU.R.BT.System {}
 }
 
 extension ITU.R.BT.`709` {
