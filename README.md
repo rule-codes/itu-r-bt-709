@@ -1,10 +1,12 @@
 # itu-r-bt-709
 
+An independent implementation of ITU R BT 709. Not affiliated with, endorsed by or certified by the ITU.
+
 Use this package when you need the HDTV colour parameters of ITU-R BT.709: the primaries and D65 white point, the luma weights, or the Y′CbCr code values of an R′G′B′ colour.
 
 Class: standard.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
